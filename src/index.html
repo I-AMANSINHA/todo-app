@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global DevOps Todo App</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f7f6; padding: 40px; margin: 0; }
+        .container { max-width: 400px; margin: 50px auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        h2 { color: #333; margin-top: 0; font-size: 24px; }
+        .input-group { display: flex; margin-bottom: 20px; }
+        input { flex: 1; padding: 12px; border: 2px solid #e0e0e0; border-radius: 6px 0 0 6px; outline: none; font-size: 16px; }
+        button { padding: 12px 20px; background: #4a90e2; border: none; color: white; border-radius: 0 6px 6px 0; cursor: pointer; font-size: 16px; font-weight: bold; }
+        button:hover { background: #357abd; }
+        ul { list-style: none; padding: 0; margin: 0; }
+        li { padding: 12px 15px; background: #f9f9f9; margin-bottom: 8px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; border-left: 4px solid #4a90e2; }
+        .del-btn { background: #ff5c5c; border-radius: 4px; padding: 5px 10px; font-size: 12px; }
+        .del-btn:hover { background: #e04b4b; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Multi-Project Todo List</h2>
+        <div class="input-group">
+            <input type="text" id="todoInput" placeholder="Add a new task...">
+            <button onclick="addTodo()">Add</button>
+        </div>
+        <ul id="todoList"></ul>
+    </div>
+    <script>
+        function addTodo() {
+            const input = document.getElementById('todoInput');
+            const val = input.value.trim();
+            if(!val) return;
+            const li = document.createElement('li');
+            li.innerHTML = `<span>${val}</span> <button class="del-btn" onclick="this.parentElement.remove()">Delete</button>`;
+            document.getElementById('todoList').appendChild(li);
+            input.value = '';
+        }
+    </script>
+</body>
+</html>
+
